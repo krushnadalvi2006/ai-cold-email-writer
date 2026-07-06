@@ -1,0 +1,511 @@
+/* =========================================================================
+   DESIGN TOKENS
+   Theme: "Airmail" — cold outreach reimagined as a hand-sealed letter.
+   ========================================================================= */
+:root {
+  /* Color */
+  --ink: #14181f;            /* app background */
+  --ink-soft: #1b212b;       /* panel background */
+  --ink-line: #2a3140;       /* subtle borders on dark surfaces */
+  --paper: #f4efe3;          /* letter paper */
+  --paper-line: #ded5bd;     /* lines/borders on paper */
+  --stamp-red: #c1440e;      /* primary accent — sealing wax / stamp red */
+  --postal-green: #4c7a67;   /* secondary accent — postal green */
+  --text-light: #ece8dd;     /* body text on dark surfaces */
+  --text-muted: #9aa0ac;     /* secondary text on dark surfaces */
+  --text-dark: #2b2620;      /* body text on paper */
+  --text-dark-muted: #6b6455;/* secondary text on paper */
+
+  /* Type */
+  --font-display: "Fraunces", serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  /* Layout */
+  --radius: 10px;
+  --max-width: 1180px;
+}
+
+/* =========================================================================
+   RESET & BASE
+   ========================================================================= */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--text-light);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Respect reduced-motion preferences throughout the app. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* =========================================================================
+   HEADER
+   ========================================================================= */
+.site-header {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 32px 32px 8px;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  font-size: 22px;
+  color: var(--stamp-red);
+  transform: rotate(-8deg);
+  display: inline-block;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.brand-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* =========================================================================
+   LAYOUT
+   ========================================================================= */
+.layout {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 24px 32px 64px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+@media (max-width: 920px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  border-radius: var(--radius);
+}
+
+/* =========================================================================
+   FORM PANEL (dark)
+   ========================================================================= */
+.form-panel {
+  background: var(--ink-soft);
+  border: 1px solid var(--ink-line);
+  padding: 36px;
+}
+
+.form-panel h1 {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 10px;
+}
+
+.accent-word {
+  color: var(--stamp-red);
+  font-style: italic;
+}
+
+.panel-subtitle {
+  color: var(--text-muted);
+  font-size: 14.5px;
+  margin: 0 0 28px;
+  max-width: 46ch;
+}
+
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 0 0 22px;
+}
+
+legend {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--postal-green);
+  margin-bottom: 10px;
+  padding: 0;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 520px) {
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-size: 13px;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+.required {
+  color: var(--stamp-red);
+}
+
+.optional {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+input[type="text"],
+textarea {
+  background: var(--ink);
+  border: 1px solid var(--ink-line);
+  border-radius: 6px;
+  padding: 10px 12px;
+  color: var(--text-light);
+  font-family: var(--font-body);
+  font-size: 14px;
+  resize: vertical;
+  transition: border-color 0.15s ease;
+}
+
+input[type="text"]::placeholder,
+textarea::placeholder {
+  color: #5a6270;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--stamp-red);
+  box-shadow: 0 0 0 3px rgba(193, 68, 14, 0.25);
+}
+
+/* Visible keyboard focus for all interactive elements (accessibility). */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--stamp-red);
+  outline-offset: 2px;
+}
+
+/* ---- Tone / length chips ---- */
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.chip {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--ink-line);
+  border-radius: 999px;
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.chip:hover {
+  border-color: var(--postal-green);
+  color: var(--text-light);
+}
+
+.chip.active {
+  background: var(--postal-green);
+  border-color: var(--postal-green);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ---- Submit button (wax seal styling) ---- */
+.seal-button {
+  width: 100%;
+  margin-top: 8px;
+  background: var(--stamp-red);
+  color: var(--paper);
+  border: none;
+  border-radius: 8px;
+  padding: 14px 20px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.seal-button:hover {
+  background: #a83a0c;
+}
+
+.seal-button:active {
+  transform: scale(0.98);
+}
+
+.seal-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.seal-icon {
+  font-size: 18px;
+}
+
+.error-message {
+  color: #ff8a73;
+  font-size: 13.5px;
+  margin: 12px 0 0;
+  font-family: var(--font-mono);
+}
+
+/* =========================================================================
+   PREVIEW PANEL (paper / airmail letter)
+   ========================================================================= */
+.preview-panel {
+  position: sticky;
+  top: 24px;
+}
+
+/* The diagonal red/green/paper stripe border is this design's signature
+   element -- a nod to classic airmail envelope borders. Implemented with
+   a repeating-linear-gradient so it scales cleanly at any size. */
+.airmail-frame {
+  border-radius: 14px;
+  padding: 10px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--stamp-red) 0px, var(--stamp-red) 14px,
+    var(--paper) 14px, var(--paper) 24px,
+    var(--postal-green) 24px, var(--postal-green) 38px,
+    var(--paper) 38px, var(--paper) 48px
+  );
+  min-height: 460px;
+  display: flex;
+}
+
+.envelope-flap,
+.letter,
+.loading-state {
+  background: var(--paper);
+  border-radius: 8px;
+  flex: 1;
+  width: 100%;
+}
+
+/* ---- Empty state ---- */
+.envelope-flap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--text-dark-muted);
+  padding: 60px 24px;
+}
+
+.flap-icon {
+  font-size: 40px;
+  color: var(--stamp-red);
+}
+
+.envelope-flap p {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0;
+}
+
+/* ---- Loading state ---- */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 60px 24px;
+  color: var(--text-dark-muted);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid var(--paper-line);
+  border-top-color: var(--stamp-red);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---- Letter (result) ---- */
+.letter {
+  padding: 28px 30px 30px;
+  color: var(--text-dark);
+  display: flex;
+  flex-direction: column;
+  animation: unfold 0.35s ease;
+}
+
+@keyframes unfold {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.letter-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.postmark {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  border: 2px solid var(--postal-green);
+  color: var(--postal-green);
+  border-radius: 999px;
+  padding: 4px 12px;
+  transform: rotate(-3deg);
+}
+
+.letter-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-btn {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  background: transparent;
+  border: 1px solid var(--paper-line);
+  color: var(--text-dark-muted);
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.icon-btn:hover {
+  border-color: var(--stamp-red);
+  color: var(--stamp-red);
+}
+
+.icon-btn.copied {
+  border-color: var(--postal-green);
+  color: var(--postal-green);
+}
+
+.letter-field {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+
+.letter-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dark-muted);
+  margin-right: 8px;
+}
+
+.letter-divider {
+  height: 1px;
+  background: var(--paper-line);
+  margin-bottom: 18px;
+}
+
+.letter-body {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  margin: 0;
+  flex: 1;
+}
+
+.letter-ps {
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 1px dashed var(--paper-line);
+  font-style: italic;
+  color: var(--text-dark-muted);
+  font-size: 14px;
+}
+
+/* =========================================================================
+   FOOTER
+   ========================================================================= */
+.site-footer {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 32px 40px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-family: var(--font-mono);
+}
