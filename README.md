@@ -1,7 +1,7 @@
 # Dispatch — AI Cold Email Writer
 
 A complete, production-ready Flask web app that generates personalized
-cold outreach emails using the Anthropic Claude API. Themed around the idea
+cold outreach emails using the Gemini API. Themed around the idea
 of a hand-sealed airmail letter, with a form on the left and a live "letter"
 preview on the right.
 
@@ -83,7 +83,7 @@ ai-cold-email-writer/
 
 1. The form collects sender/recipient details, the value proposition, an
    optional pain point, and a call to action.
-2. `app.py` builds a strict system prompt (Claude must return JSON only)
+2. `app.py` builds a strict system prompt (Gemini must return JSON only)
    plus a user prompt describing the specific email to write.
 3. The Gemini API responds; the app parses the JSON and returns
    `{subject, body, ps_line}` to the frontend.
